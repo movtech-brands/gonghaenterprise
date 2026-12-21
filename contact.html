@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Gon’gha by phone, email or post to discuss a service or business enquiry.">
+  <title>Contact Gon’gha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #299d99;
+      --teal-dark: #087572;
+      --teal-deep: #045b58;
+      --teal-light: #e7f7f6;
+      --black: #071717;
+      --gray: #657473;
+      --light: #f6faf9;
+      --white: #fff;
+      --border: #e5eeee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--black);
+      background: var(--light);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, 1200px);
+      margin: auto;
+    }
+
+    .topbar {
+      color: white;
+      background: linear-gradient(115deg, var(--teal-deep), var(--teal-dark));
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo img {
+      width: 74px;
+      height: 68px;
+      display: block;
+      object-fit: contain;
+      background: white;
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: #9cf0eb;
+    }
+
+    .menu {
+      display: none;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .page-heading {
+      padding: 48px 0 54px;
+      color: white;
+      background: linear-gradient(115deg, var(--teal-deep), var(--teal-dark));
+    }
+
+    .eyebrow {
+      margin-bottom: 11px;
+      color: #9cf0eb;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -1.7px;
+    }
+
+    .page-heading p {
+      max-width: 680px;
+      margin-top: 14px;
+      color: #e0f1f0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    main {
+      padding: 58px 0 80px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card,
+    .message-card {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 14px 42px rgba(7, 50, 49, .06);
+    }
+
+    .section-label {
+      color: var(--teal);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .contact-card h2,
+    .message-card h2 {
+      margin-top: 8px;
+      font-size: 25px;
+      letter-spacing: -.5px;
+    }
+
+    .lead {
+      margin-top: 10px;
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-weight: 800;
+    }
+
+    .contact-item h3 {
+      margin: 1px 0 4px;
+      font-size: 13px;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      color: var(--gray);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .contact-item a {
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .company-link {
+      margin-top: 22px;
+      padding: 15px;
+      border-radius: 10px;
+      background: var(--light);
+      color: var(--gray);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .company-link a {
+      color: var(--teal-dark);
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 22px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #354746;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d9e5e4;
+      border-radius: 6px;
+      outline: none;
+      background: white;
+      color: var(--black);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(41, 157, 153, .12);
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .submit {
+      grid-column: 1 / -1;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--teal);
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .submit:hover {
+      transform: translateY(-2px);
+      background: var(--teal-dark);
+    }
+
+    .note {
+      grid-column: 1 / -1;
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    footer {
+      padding: 24px 0;
+      background: #061b1a;
+      color: #a9c0bf;
+      font-size: 11px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-row a {
+      color: white;
+    }
+
+    .footer-row a:hover {
+      color: #8aeae5;
+    }
+
+    @media (max-width: 800px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 32px, 1200px);
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .logo img {
+        width: 62px;
+        height: 60px;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 60px;
+        left: 16px;
+        right: 16px;
+        z-index: 5;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(3, 61, 60, .98);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px;
+      }
+
+      .page-heading {
+        padding: 38px 0;
+      }
+
+      .contact-card,
+      .message-card {
+        padding: 23px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full,
+      .submit,
+      .note {
+        grid-column: auto;
+      }
+
+      .submit {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="Gon’gha home">
+        <img src="gongha-logo.png" alt="Gon’gha">
+      </a>
+
+      <button
+        class="menu"
+        id="menuButton"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >☰</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+
+    <div class="page-heading">
+      <div class="container">
+        <div class="eyebrow">Get in touch</div>
+        <h1>Let’s talk about what you need.</h1>
+        <p>Contact Gon’gha with a service enquiry, project question or other business request. We’ll be glad to hear from you.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container contact-layout">
+      <section class="contact-card" aria-labelledby="contactDetailsTitle">
+        <div class="section-label">Contact details</div>
+        <h2 id="contactDetailsTitle">Reach Gon’gha</h2>
+        <p class="lead">Use any of the details below to contact us directly.</p>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">⌖</span>
+            <div>
+              <h3>Postal address</h3>
+              <p>P.O. Box 20030<br>Mzuzu, Malawi</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">☎</span>
+            <div>
+              <h3>Phone</h3>
+              <p>
+                <a href="tel:+265995663261">0995 663 261</a><br>
+                <a href="tel:+265990479004">0990 479 004</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">@</span>
+            <div>
+              <h3>Email</h3>
+              <p>
+                <a href="mailto:gonghaconsultancy@outlook.com">
+                  gonghaconsultancy@outlook.com
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="company-link">
+          For information about Movtech Brands, visit<br>
+          <a href="https://www.movtechbrands.online" target="_blank" rel="noopener noreferrer">
+            www.movtechbrands.online ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="message-card" aria-labelledby="messageTitle">
+        <div class="section-label">Send an enquiry</div>
+        <h2 id="messageTitle">How can we help?</h2>
+        <p class="lead">Complete the form and your email app will open with your message addressed to Gon’gha.</p>
+
+        <form class="form-grid" id="contactForm">
+          <div class="field">
+            <label for="name">Your name *</label>
+            <input id="name" name="Name" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="Phone number" type="tel" autocomplete="tel">
+          </div>
+
+          <div class="field full">
+            <label for="email">Email address *</label>
+            <input id="email" name="Email address" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field full">
+            <label for="subject">Subject *</label>
+            <input id="subject" name="Subject" required>
+          </div>
+
+          <div class="field full">
+            <label for="message">Your message *</label>
+            <textarea id="message" name="Message" required placeholder="Tell us briefly how we can help."></textarea>
+          </div>
+
+          <button class="submit" type="submit">Prepare email →</button>
+          <p class="note">Your email app will open with your message filled in. Review it and press Send to contact Gon’gha.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 Gon’gha. All rights reserved.</span>
+      <a href="mailto:gonghaconsultancy@outlook.com">gonghaconsultancy@outlook.com</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    const contactForm = document.getElementById('contactForm');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+
+      if (!contactForm.reportValidity()) {
+        return;
+      }
+
+      const data = new FormData(contactForm);
+      const subject = data.get('Subject');
+
+      const body = [
+        'Contact enquiry for Gon’gha',
+        '',
+        `Name: ${data.get('Name')}`,
+        `Phone: ${data.get('Phone number') || 'Not provided'}`,
+        `Email: ${data.get('Email address')}`,
+        '',
+        'Message:',
+        data.get('Message')
+      ].join('\n');
+
+      window.location.href =
+        `mailto:gonghaconsultancy@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>

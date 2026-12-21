@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about Gon’gha and the companies within its group: Luwinga Electrical Services, Movtech Brands and a new company coming soon.">
+  <title>About Gon’gha | Our Companies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--teal:#299d99;--teal-dark:#087572;--teal-deep:#045b58;--teal-light:#e7f7f6;--black:#071717;--gray:#657473;--light:#f6faf9;--white:#fff;--border:#e5eeee;--gold:#d4b46d}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;color:var(--black);background:var(--white);overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    .container{width:min(100% - 40px,1280px);margin:auto}
+    .hero{height:42vh;min-height:390px;max-height:470px;position:relative;overflow:hidden;color:white;background:linear-gradient(115deg,#045b58,#087572)}
+    .hero::before{content:"";position:absolute;width:550px;height:550px;border-radius:50%;right:-240px;top:-270px;background:radial-gradient(circle,rgba(86,235,228,.24),transparent 65%);animation:floatLight 9s ease-in-out infinite;z-index:4;pointer-events:none}
+    @keyframes floatLight{0%,100%{transform:translate(0,0)}50%{transform:translate(-45px,30px)}}
+    .nav{position:absolute;top:0;left:0;width:100%;padding:17px clamp(20px,4vw,60px);display:flex;align-items:center;justify-content:space-between;z-index:20}
+    .logo{width:185px;display:block}.logo img{width:74px;height:74px;object-fit:contain;display:block;background:white;border-radius:2px}
+    .nav-links{display:flex;align-items:center;gap:27px}
+    .nav-links a{color:white;font-size:12px;font-weight:600;transition:.3s}.nav-links a:hover,.nav-links a[aria-current="page"]{color:#8ce9e4}
+    .quote-btn{padding:10px 17px;border-radius:6px;background:var(--teal);color:white!important;box-shadow:0 8px 25px rgba(0,0,0,.18)}
+    .menu{display:none;border:0;background:none;color:white;font-size:26px;cursor:pointer}
+    .hero-content{position:relative;z-index:5;height:100%;width:100%;max-width:1400px;margin:auto;padding:75px clamp(25px,4vw,60px) 30px;display:flex;align-items:center;pointer-events:none}
+    .hero-text{width:46%;max-width:570px;pointer-events:auto;animation:heroText .9s ease both}
+    @keyframes heroText{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .hero-small{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;font-weight:700;color:#9cf0eb;margin-bottom:10px}
+    .hero h1{font-size:clamp(34px,3.5vw,48px);line-height:1;letter-spacing:-1.8px;font-weight:800;max-width:570px}
+    .hero h1 span{color:#8aeae5}
+    .hero-description{max-width:510px;font-size:13px;line-height:1.6;color:#e0f1f0;margin:14px 0 18px}
+    .hero-buttons{display:flex;gap:9px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:5px;font-size:11px;font-weight:700;transition:.3s}
+    .btn-main{background:white;color:var(--teal-dark)}.btn-main:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.25)}
+    .btn-second{border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.06);color:white}.btn-second:hover{background:white;color:var(--teal-dark)}
+    .hero-slider{position:absolute;right:0;top:0;width:52%;height:100%;overflow:hidden}
+    .hero-slider::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,61,60,.9),rgba(3,61,60,.12) 55%,rgba(0,0,0,.25));z-index:3;pointer-events:none}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}.slide.active{opacity:1}
+    .slide video{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 7s ease}.slide.active video{transform:scale(1)}
+    .slide-info{position:absolute;z-index:5;right:30px;bottom:48px;width:205px;padding:13px;border-left:2px solid #8aeae5;background:rgba(0,0,0,.3);backdrop-filter:blur(5px)}
+    .slide-info span{font-size:8px;text-transform:uppercase;letter-spacing:1.5px;color:#8aeae5}.slide-info h3{font-size:14px;margin-top:4px}.slide-info p{font-size:9px;line-height:1.45;color:#d5e9e8;margin-top:4px}
+    .slider-dots{position:absolute;z-index:10;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+    .dot{width:7px;height:7px;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;transition:.3s}.dot.active{width:22px;border-radius:10px;background:#8aeae5}
+    .section{padding:92px clamp(20px,6vw,85px)}.section-label{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px}
+    .section-heading{font-size:clamp(34px,4.5vw,56px);line-height:1.04;letter-spacing:-1.8px}.section-heading span{color:var(--teal)}
+    .section-copy{max-width:720px;margin-top:15px;color:var(--gray);font-size:15px;line-height:1.8}
+    .group-section{background:var(--light);overflow:hidden}
+    .diagram-wrap{position:relative;margin:48px auto 0;max-width:1100px;min-height:330px}
+    .connector-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0}
+    .connector{fill:none;stroke:#a5d8d5;stroke-width:2.5;stroke-dasharray:700;stroke-dashoffset:700;animation:drawLine 1.5s cubic-bezier(.2,.7,.2,1) .35s forwards}
+    @keyframes drawLine{to{stroke-dashoffset:0}}
+    .diagram-parent{position:relative;z-index:2;width:min(330px,90%);margin:0 auto 120px;padding:22px 25px;border:1px solid rgba(41,157,153,.25);border-radius:16px;background:linear-gradient(135deg,#fff,#effaf9);text-align:center;box-shadow:0 16px 40px rgba(7,50,49,.09);animation:nodeAppear .8s both}
+    .node-kicker{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+    .diagram-parent h3{font-size:23px;margin-top:5px}.diagram-parent p{font-size:12px;color:var(--gray);margin-top:5px}
+    .branch-grid{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;z-index:2}
+    .branch-card{min-height:126px;padding:20px 17px;border:1px solid var(--border);border-radius:14px;background:white;text-align:center;box-shadow:0 12px 32px rgba(7,50,49,.07);animation:nodeAppear .75s both;transition:transform .35s,box-shadow .35s,border-color .35s}
+    .branch-card:nth-child(2){animation-delay:.15s}.branch-card:nth-child(3){animation-delay:.3s}
+    @keyframes nodeAppear{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .branch-card:hover{transform:translateY(-8px);border-color:rgba(41,157,153,.45);box-shadow:0 22px 45px rgba(7,50,49,.12)}
+    .branch-card h4{font-size:15px;line-height:1.3}.branch-card p{font-size:11px;color:var(--gray);margin-top:7px}.branch-mark{display:inline-grid;place-items:center;width:29px;height:29px;margin-bottom:9px;border-radius:9px;background:var(--teal-light);color:var(--teal-dark);font-size:13px;font-weight:800}
+    .branch-card.coming{border-style:dashed;background:rgba(255,255,255,.58)}.branch-card.coming .branch-mark{background:#f4efe2;color:#9b7c3d}.coming-label{display:inline-block;margin-top:8px;color:#967a42;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .companies-section{background:white}.company-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:38px}
+    .company-card{position:relative;overflow:hidden;padding:32px;border:1px solid var(--border);border-radius:17px;background:white;box-shadow:0 12px 40px rgba(7,50,49,.055);transition:transform .35s,box-shadow .35s}
+    .company-card::before{content:"";position:absolute;left:0;top:0;width:4px;height:0;background:var(--teal);transition:height .4s}.company-card:hover::before{height:100%}
+    .company-card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(7,50,49,.11)}
+    .company-card h3{font-size:23px;letter-spacing:-.5px}.company-location{margin-top:6px;color:var(--teal-dark);font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+    .company-card p{margin-top:17px;color:var(--gray);font-size:13px;line-height:1.8}
+    .company-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--teal-dark);font-size:12px;font-weight:800}.company-link:hover{color:var(--teal)}
+    .future-card{margin-top:22px;padding:25px 28px;border:1px dashed #b8d8d6;border-radius:14px;background:var(--light);display:flex;align-items:center;gap:18px}
+    .future-card .branch-mark{width:42px;height:42px;flex:0 0 auto;margin:0;font-size:18px}.future-card h3{font-size:16px}.future-card p{margin-top:4px;color:var(--gray);font-size:12px;line-height:1.6}
+    .cta{padding:0 clamp(20px,6vw,85px) 85px}.cta-box{max-width:1280px;margin:auto;padding:52px;border-radius:20px;color:white;background:linear-gradient(120deg,var(--teal-deep),var(--teal));display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden;position:relative}.cta-box h2{font-size:clamp(28px,3.5vw,42px);line-height:1.08}.cta-box p{margin-top:10px;color:rgba(255,255,255,.82);font-size:13px}.cta-button{flex:0 0 auto;padding:13px 21px;border-radius:5px;background:white;color:var(--teal-dark);font-size:12px;font-weight:800;transition:.3s}.cta-button:hover{transform:translateY(-3px)}
+    .footer{padding:48px clamp(20px,6vw,85px) 22px;background:#061b1a;color:white}.footer-row{max-width:1280px;margin:auto;display:flex;justify-content:space-between;gap:32px}.footer-about{max-width:440px;color:#a9c0bf;font-size:12px;line-height:1.8}.footer-contact{color:#a9c0bf;font-size:12px;line-height:1.9}.footer-contact strong{color:white}.footer-bottom{max-width:1280px;margin:30px auto 0;padding-top:17px;border-top:1px solid rgba(255,255,255,.12);color:#76908e;font-size:10px}
+    @media(max-width:950px){.hero{height:42vh;min-height:380px}.hero-slider{width:58%;opacity:.72}.hero-text{width:48%}.hero h1{font-size:clamp(32px,5vw,44px)}.diagram-wrap{min-height:320px}.branch-grid{gap:13px}.branch-card{padding:18px 12px}}
+    @media(max-width:700px){.hero{height:auto;min-height:470px;max-height:none}.nav{padding:13px 18px}.logo{width:auto}.logo img{width:63px;height:63px}.menu{display:block;position:relative;z-index:30}.nav-links{display:none;position:absolute;top:66px;left:15px;right:15px;padding:17px;flex-direction:column;align-items:stretch;gap:3px;border-radius:13px;background:rgba(3,61,60,.98);box-shadow:0 20px 50px rgba(0,0,0,.25)}.nav-links.open{display:flex}.nav-links a{padding:10px}.quote-btn{text-align:center}.hero-slider{width:100%;opacity:.48}.hero-slider::after{background:linear-gradient(90deg,rgba(3,61,60,.86),rgba(3,61,60,.48))}.hero-content{min-height:470px;padding:105px 20px 45px;align-items:center}.hero-text{width:100%;max-width:500px}.hero h1{font-size:clamp(34px,9vw,46px)}.hero-description{max-width:430px}.slide-info{display:none}.section{padding:68px 20px}.diagram-wrap{min-height:0;margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:17px}.connector-svg{display:none}.diagram-parent{width:min(100%,380px);margin:0;padding:19px}.branch-grid{position:relative;inset:auto;width:100%;display:flex;flex-direction:column;gap:13px}.branch-card{min-height:0;padding:19px}.branch-card:hover{transform:translateY(-3px)}.branch-card.coming{border-style:dashed}.company-grid{grid-template-columns:1fr;margin-top:28px}.company-card{padding:25px}.future-card{align-items:flex-start;padding:20px}.cta{padding:0 20px 65px}.cta-box{display:block;padding:34px 25px;border-radius:16px}.cta-button{display:inline-flex;margin-top:22px}.footer{padding:42px 20px 20px}.footer-row{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="index.html" aria-label="Gon’gha home"><img src="gongha-logo.png" alt="Gon’gha"></a>
+      <button class="menu" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#why">Why Us</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="quote-btn" href="index.html#quote">Get a Quote</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-small">About Gon’gha</div>
+        <h1>One group. <span>Growing together.</span></h1>
+        <p class="hero-description">Gon’gha brings together specialist companies with their own expertise, working under one group to serve clients across Malawi and beyond.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-main" href="#group">Meet the group ↓</a>
+          <a class="btn btn-second" href="services.html">Explore Services →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slider" aria-label="Gon’gha work and services images">
+      <div class="slide active">
+        <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=85"><source src="videos/construction-1.mp4" type="video/mp4"></video>
+        <div class="slide-info"><span>Gon’gha</span><h3>Working together.</h3><p>Specialist companies under one group.</p></div>
+      </div>
+      <div class="slide">
+        <video muted loop playsinline poster="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=85"><source src="videos/construction-2.mp4" type="video/mp4"></video>
+        <div class="slide-info"><span>Our Companies</span><h3>Different expertise.</h3><p>Shared commitment to serving clients.</p></div>
+      </div>
+      <div class="slide">
+        <video muted loop playsinline poster="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=85"><source src="videos/construction-3.mp4" type="video/mp4"></video>
+        <div class="slide-info"><span>Looking Ahead</span><h3>Growing the group.</h3><p>More companies will join in the future.</p></div>
+      </div>
+      <div class="slider-dots" aria-label="Choose hero slide">
+        <button class="dot active" type="button" aria-label="Show slide 1" data-slide="0"></button>
+        <button class="dot" type="button" aria-label="Show slide 2" data-slide="1"></button>
+        <button class="dot" type="button" aria-label="Show slide 3" data-slide="2"></button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="section group-section" id="group">
+      <div class="container">
+        <div class="section-label">How we’re organised</div>
+        <h2 class="section-heading">A group of companies, <span>growing forward.</span></h2>
+        <p class="section-copy">Gon’gha is the parent group. Each company brings its own focus and expertise. Two companies are part of the group today, with space for a third company to join soon.</p>
+
+        <div class="diagram-wrap">
+          <svg class="connector-svg" viewBox="0 0 1000 330" preserveAspectRatio="none" aria-hidden="true">
+            <path class="connector" d="M500 102 L500 170 M500 170 C500 205 165 190 165 235 M500 170 L500 235 M500 170 C500 205 835 190 835 235" />
+          </svg>
+          <div class="diagram-parent">
+            <div class="node-kicker">Parent Group</div>
+            <h3>Gon’gha</h3>
+            <p>Bringing specialist companies together</p>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <span class="branch-mark">01</span>
+              <h4>Luwinga Electrical Services</h4>
+              <p>Electrical, plumbing and solar expertise</p>
+            </div>
+            <div class="branch-card">
+              <span class="branch-mark">02</span>
+              <h4>Movtech Brands</h4>
+              <p>A Gon’gha company with its own brand focus</p>
+            </div>
+            <div class="branch-card coming">
+              <span class="branch-mark">03</span>
+              <h4>New Company</h4>
+              <span class="coming-label">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section companies-section" id="companies">
+      <div class="container">
+        <div class="section-label">Companies within Gon’gha</div>
+        <h2 class="section-heading">Independent strengths. <span>Shared direction.</span></h2>
+        <p class="section-copy">Get to know the companies that are part of Gon’gha today.</p>
+
+        <div class="company-grid">
+          <article class="company-card">
+            <h3>Luwinga Electrical Services</h3>
+            <div class="company-location">Based in Mzuzu, Malawi</div>
+            <p>Luwinga Electrical Services provides electrical installation, plumbing and solar electrical services. The team brings practical expertise to residential, commercial and project needs, with additional related services available to discuss directly.</p>
+          </article>
+
+          <article class="company-card">
+            <h3>Movtech Brands</h3>
+            <div class="company-location">A Gon’gha group company</div>
+            <p>Movtech Brands is a company within the Gon’gha group. Visit its website to learn more about the brand and its current work.</p>
+            <a class="company-link" href="https://www.movtechbrands.online" target="_blank" rel="noopener noreferrer">
+              Visit www.movtechbrands.online <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="future-card">
+          <span class="branch-mark" aria-hidden="true">03</span>
+          <div>
+            <h3>Another company is joining the group</h3>
+            <p>We’ll introduce the third company here as soon as its details are ready.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="cta-box">
+        <div>
+          <h2>Looking for the right support?</h2>
+          <p>Explore Gon’gha’s services or get in touch to discuss what you need.</p>
+        </div>
+        <a class="cta-button" href="services.html">Explore Our Services →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer-row">
+      <p class="footer-about">
+        Gon’gha brings specialist companies together to provide practical
+        support for clients. Its group includes Luwinga Electrical Services
+        and Movtech Brands, with another company to be added soon.
+      </p>
+      <div class="footer-contact">
+        <strong>Contact Gon’gha</strong><br>
+        P.O. Box 20030, Mzuzu, Malawi<br>
+        0995 663 261 · 0990 479 004<br>
+        <a href="mailto:info@gongha.com">info@gongha.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Gon’gha. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    const slides = [...document.querySelectorAll('.slide')];
+    const dots = [...document.querySelectorAll('.dot')];
+    let currentSlide = 0;
+    let sliderTimer;
+
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    function showSlide(index) {
+      currentSlide = index;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+        const video = slide.querySelector('video');
+        if (i === index) video.play().catch(() => {});
+        else video.pause();
+      });
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+
+    function startSlider() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(
+        () => showSlide((currentSlide + 1) % slides.length),
+        6500
+      );
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        showSlide(Number(dot.dataset.slide));
+        startSlider();
+      });
+    });
+
+    showSlide(0);
+    startSlider();
+  </script>
+</body>
+</html>

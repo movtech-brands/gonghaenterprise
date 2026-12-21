@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087572">
+  <meta name="description" content="Gon’gha General Enterprise and Consulting provides practical business, technical and professional support.">
+  <title>Gon’gha | General Enterprise &amp; Consulting</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --teal: #299d99;
+      --teal-dark: #087572;
+      --teal-deep: #045b58;
+      --teal-pale: #e7f7f6;
+      --ink: #102120;
+      --muted: #657473;
+      --light: #f5f9f8;
+      --white: #fff;
+      --line: #e3ecea;
+      --footer: #061b1a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--white);
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 44px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      max-width: 700px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -1.8px;
+    }
+
+    .section-title span {
+      color: var(--teal);
+    }
+
+    .section-copy {
+      max-width: 650px;
+      margin-top: 17px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: #8aeae5;
+    }
+
+    /* Hero and navigation */
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 570px;
+      height: min(76vh, 760px);
+      overflow: hidden;
+      align-items: center;
+      color: var(--white);
+      background: var(--teal-deep);
+    }
+
+    .hero-slides,
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 1s ease, transform 7s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Replace these image paths with your own files. */
+    .hero-slide:nth-child(1) {
+      background-image: url("images/hero-business.jpg");
+    }
+
+    .hero-slide:nth-child(2) {
+      background-image: url("images/hero-electrical.jpg");
+    }
+
+    .hero-slide:nth-child(3) {
+      background-image: url("images/hero-team.jpg");
+    }
+
+    .hero-shade {
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(3, 47, 46, .94) 0%, rgba(4, 91, 88, .82) 48%, rgba(4, 91, 88, .28) 100%),
+        linear-gradient(0deg, rgba(0, 0, 0, .18), transparent 60%);
+    }
+
+    .nav {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 100%;
+      min-height: 82px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px clamp(22px, 5vw, 76px);
+    }
+
+    .logo {
+      display: flex;
+      width: 185px;
+      align-items: center;
+    }
+
+    .logo img {
+      display: block;
+      width: 100%;
+      max-height: 58px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav-links a:not(.nav-cta)::after {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 2px;
+      background: #8aeae5;
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      padding: 11px 16px;
+      border-radius: 6px;
+      background: var(--teal);
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .nav-cta:hover {
+      background: #38b4af;
+      transform: translateY(-2px);
+    }
+
+    .menu-button {
+      display: none;
+      border: 0;
+      color: white;
+      background: transparent;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(1180px, calc(100% - 44px));
+      margin: 65px auto 0;
+    }
+
+    .hero-text {
+      max-width: 700px;
+      animation: arrive .7s ease both;
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-kicker {
+      margin-bottom: 13px;
+      color: #9cf0eb;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(43px, 7vw, 76px);
+      font-weight: 800;
+      line-height: .99;
+      letter-spacing: -3px;
+    }
+
+    .hero h1 span {
+      color: #8aeae5;
+    }
+
+    .hero-description {
+      max-width: 610px;
+      margin: 19px 0 23px;
+      color: #e0f1f0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 43px;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 17px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-light {
+      color: var(--teal-dark);
+      background: white;
+    }
+
+    .button-outline {
+      border-color: rgba(255, 255, 255, .7);
+      color: white;
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .button-green {
+      color: white;
+      background: var(--teal);
+    }
+
+    .button-green:hover {
+      background: var(--teal-dark);
+    }
+
+    .slider-dots {
+      position: absolute;
+      z-index: 4;
+      right: 0;
+      bottom: 24px;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .55);
+      cursor: pointer;
+      transition: width .2s ease, background .2s ease;
+    }
+
+    .slider-dot.active {
+      width: 24px;
+      background: #8aeae5;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .checks {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+      list-style: none;
+    }
+
+    .checks li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #354746;
+      font-size: 13px;
+    }
+
+    .check {
+      display: grid;
+      width: 23px;
+      height: 23px;
+      flex: 0 0 23px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--teal-dark);
+      background: var(--teal-pale);
+      font-weight: 800;
+    }
+
+    .about-image {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(4, 91, 88, .15), rgba(4, 91, 88, .48)),
+        url("images/about-gongha.jpg") center / cover;
+      box-shadow: 0 25px 55px rgba(8, 45, 42, .14);
+    }
+
+    .image-caption {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 9px;
+      color: white;
+      background: rgba(3, 47, 46, .75);
+      backdrop-filter: blur(8px);
+    }
+
+    .image-caption strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    .image-caption span {
+      color: #d6ecea;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* Services introduction */
+
+    .services {
+      background: var(--light);
+    }
+
+    .services-panel {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .services-panel .section-copy {
+      max-width: 660px;
+    }
+
+    .services-mark {
+      display: grid;
+      width: 115px;
+      height: 115px;
+      flex: 0 0 115px;
+      place-items: center;
+      border: 1px solid #bfe8e5;
+      border-radius: 50%;
+      color: var(--teal-dark);
+      background: var(--teal-pale);
+      font-size: 42px;
+    }
+
+    /* Why Gon'gha */
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .why-image {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(4, 91, 88, .1), rgba(4, 91, 88, .15)),
+        url("images/why-gongha.jpg") center / cover;
+    }
+
+    .quality-card {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      padding: 17px 20px;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+    }
+
+    .quality-card strong {
+      display: block;
+      color: var(--teal-dark);
+      font-size: 24px;
+    }
+
+    .quality-card span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .reasons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 27px;
+    }
+
+    .reason {
+      display: flex;
+      gap: 11px;
+    }
+
+    .reason-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--teal-dark);
+      background: var(--teal-pale);
+      font-weight: 800;
+    }
+
+    .reason h3 {
+      margin: 2px 0 5px;
+      font-size: 13px;
+    }
+
+    .reason p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    /* Call to action */
+
+    .cta {
+      padding: 15px 0 85px;
+    }
+
+    .cta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: clamp(30px, 6vw, 60px);
+      overflow: hidden;
+      border-radius: 17px;
+      color: white;
+      background: linear-gradient(115deg, var(--teal-deep), var(--teal));
+    }
+
+    .cta-box h2 {
+      max-width: 620px;
+      font-size: clamp(28px, 4vw, 43px);
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+
+    .cta-box p {
+      margin-top: 10px;
+      color: #d7eeec;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+
+    .footer {
+      padding: 62px 0 22px;
+      color: white;
+      background: var(--footer);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+      gap: 35px;
+    }
+
+    .footer-logo {
+      width: 165px;
+      max-height: 60px;
+      margin-bottom: 16px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .footer-about {
+      max-width: 310px;
+      color: #a9c0bf;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .footer h3 {
+      margin: 4px 0 16px;
+      font-size: 13px;
+    }
+
+    .footer-links,
+    .footer-contact {
+      display: grid;
+      gap: 11px;
+    }
+
+    .footer-links a,
+    .footer-contact p {
+      color: #a9c0bf;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .footer-links a:hover {
+      color: #8aeae5;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      color: #809896;
+      font-size: 10px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 18px;
+        left: 18px;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 10px;
+        background: rgba(3, 61, 60, .97);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, .2);
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-links a {
+        padding: 11px;
+      }
+
+      .nav-links a:not(.nav-cta)::after {
+        display: none;
+      }
+
+      .nav-cta {
+        margin-top: 5px;
+        text-align: center;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .about-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .about-image {
+        min-height: 340px;
+      }
+
+      .why-image {
+        min-height: 360px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container,
+      .hero-content {
+        width: min(100% - 34px, 1180px);
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .hero {
+        min-height: 560px;
+        height: 78vh;
+      }
+
+      .nav {
+        min-height: 70px;
+        padding: 12px 17px;
+      }
+
+      .logo {
+        width: 150px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+        letter-spacing: -1.8px;
+      }
+
+      .hero-description {
+        font-size: 12px;
+      }
+
+      .hero-buttons .button {
+        flex: 1;
+      }
+
+      .services-panel {
+        align-items: flex-start;
+      }
+
+      .services-mark {
+        display: none;
+      }
+
+      .reasons {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="hero" id="home">
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide active"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+    <div class="hero-shade"></div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Gon’gha home">
+        <img src="gongha-logo.png" alt="Gon’gha logo">
+      </a>
+
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="services.html">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="about.html">Our Companies</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="contact.html">Get in Touch</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-kicker">Practical services. Reliable support.</p>
+        <h1>Solutions for <span>business.</span><br>Support for <span>growth.</span></h1>
+        <p class="hero-description">
+          Gon’gha provides business, technical and professional support to help
+          individuals, organisations and businesses move their plans forward.
+        </p>
+        <div class="hero-buttons">
+          <a class="button button-light" href="services.html">Explore Our Services →</a>
+          <a class="button button-outline" href="contact.html">Talk to Our Team →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-dots" aria-label="Choose hero image">
+      <button class="slider-dot active" type="button" aria-label="Show image 1" data-slide="0"></button>
+      <button class="slider-dot" type="button" aria-label="Show image 2" data-slide="1"></button>
+      <button class="slider-dot" type="button" aria-label="Show image 3" data-slide="2"></button>
+    </div>
+  </header>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About Gon’gha</p>
+        <h2 class="section-title">A practical partner for <span>what comes next.</span></h2>
+        <p class="section-copy">
+          Gon’gha General Enterprise and Consulting works with clients to turn
+          needs and ideas into practical outcomes. We bring together professional
+          support and hands-on delivery, with a focus on clear communication,
+          dependable service and work shaped around each client.
+        </p>
+        <ul class="checks">
+          <li><span class="check">✓</span>Professional and responsive support</li>
+          <li><span class="check">✓</span>Practical solutions shaped around your needs</li>
+          <li><span class="check">✓</span>Careful attention to quality and detail</li>
+          <li><span class="check">✓</span>A reliable partner from planning to delivery</li>
+        </ul>
+      </div>
+
+      <div class="about-image reveal" role="img" aria-label="Gon’gha team and project work">
+        <div class="image-caption">
+          <strong>Support built around your goals</strong>
+          <span>We listen, plan with care and work towards results that serve your needs.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="container services-panel reveal">
+      <div>
+        <p class="eyebrow">What we do</p>
+        <h2 class="section-title">Support to help you <span>move forward.</span></h2>
+        <p class="section-copy">
+          We work across business, technical and professional needs, helping
+          clients find the right support for their plans. Explore our services
+          to see how Gon’gha can assist you.
+        </p>
+        <a class="button button-green" style="margin-top:22px" href="services.html">View Our Services →</a>
+      </div>
+      <div class="services-mark" aria-hidden="true">↗</div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="container why-grid">
+      <div class="why-image reveal" role="img" aria-label="Gon’gha project team at work">
+        <div class="quality-card">
+          <strong>Quality</strong>
+          <span>Care in every assignment</span>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow">Why Gon’gha?</p>
+        <h2 class="section-title">Good work starts with <span>good support.</span></h2>
+        <p class="section-copy">
+          We take time to understand what our clients need and respond with
+          practical support. Our approach is built on professionalism, clear
+          communication and responsibility throughout the work.
+        </p>
+
+        <div class="reasons">
+          <div class="reason">
+            <div class="reason-icon">✓</div>
+            <div><h3>Professional approach</h3><p>We treat every client and assignment with care and respect.</p></div>
+          </div>
+          <div class="reason">
+            <div class="reason-icon">◆</div>
+            <div><h3>Focus on quality</h3><p>We pay attention to the details that make work dependable.</p></div>
+          </div>
+          <div class="reason">
+            <div class="reason-icon">◎</div>
+            <div><h3>Practical thinking</h3><p>We shape our support around real needs and useful outcomes.</p></div>
+          </div>
+          <div class="reason">
+            <div class="reason-icon">⏱</div>
+            <div><h3>Reliable communication</h3><p>We keep clients informed as work moves forward.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div>
+          <h2>Have a project or business need in mind?</h2>
+          <p>Tell us what you’re working on and let’s discuss how Gon’gha can help.</p>
+        </div>
+        <a class="button button-light" href="contact.html">Contact Gon’gha →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="gongha-logo.png" alt="Gon’gha logo">
+          <p class="footer-about">
+            Gon’gha General Enterprise and Consulting provides practical business,
+            technical and professional support to clients.
+          </p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About Gon’gha</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">Our Companies</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Get in Touch</h3>
+          <div class="footer-contact">
+            <p>P.O. Box 20030<br>Mzuzu, Malawi</p>
+            <p>0995 663 261<br>0990 479 004</p>
+            <p><a href="mailto:gonghaconsultancy@outlook.com">gonghaconsultancy@outlook.com</a></p>
+          </div>
+        </div>
+
+        <div>
+          <h3>Find Us</h3>
+          <div class="footer-links">
+            <a href="contact.html">Contact page →</a>
+            <a href="booking.html">Book a service →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Gon’gha General Enterprise &amp; Consulting. All rights reserved.</p>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    const slides = [...document.querySelectorAll(".hero-slide")];
+    const dots = [...document.querySelectorAll(".slider-dot")];
+    let activeSlide = 0;
+    let sliderTimer;
+
+    function showSlide(index) {
+      activeSlide = index;
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+    }
+
+    function restartSlider() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(() => {
+        showSlide((activeSlide + 1) % slides.length);
+      }, 6000);
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener("click", () => {
+        showSlide(Number(dot.dataset.slide));
+        restartSlider();
+      });
+    });
+
+    restartSlider();
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    const progress = document.getElementById("scrollProgress");
+    window.addEventListener("scroll", () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = total > 0 ? `${(window.scrollY / total) * 100}%` : "0%";
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

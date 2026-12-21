@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Gon’gha services for businesses, organisations and individuals.">
+  <title>Services | Gon’gha</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --teal: #299d99;
+      --teal-dark: #087572;
+      --teal-deep: #045b58;
+      --teal-light: #e7f7f6;
+      --black: #071717;
+      --gray: #657473;
+      --light: #f6faf9;
+      --white: #fff;
+      --border: #e5eeee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, 1280px);
+      margin: auto;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 10;
+      color: white;
+      background: linear-gradient(115deg, var(--teal-deep), var(--teal-dark));
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo img {
+      display: block;
+      width: 92px;
+      height: 72px;
+      object-fit: contain;
+      background: white;
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #9cf0eb;
+    }
+
+    .quote-link {
+      padding: 11px 17px;
+      border-radius: 6px;
+      background: var(--teal);
+      color: white;
+    }
+
+    .menu {
+      display: none;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .page-intro {
+      padding: 58px 0 62px;
+      color: white;
+      background: linear-gradient(115deg, var(--teal-deep), var(--teal-dark));
+    }
+
+    .eyebrow {
+      margin-bottom: 14px;
+      color: #9cf0eb;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 800px;
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.04;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: #8aeae5;
+    }
+
+    .intro-copy {
+      max-width: 650px;
+      margin-top: 17px;
+      color: #e0f1f0;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    main {
+      padding: 76px 0 90px;
+      background: var(--light);
+    }
+
+    .section-heading {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -1.4px;
+    }
+
+    .section-heading span {
+      color: var(--teal);
+    }
+
+    .section-copy {
+      max-width: 680px;
+      margin-top: 13px;
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .service-card {
+      min-height: 256px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 8px 25px rgba(7, 50, 49, .035);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(41, 157, 153, .4);
+      box-shadow: 0 18px 42px rgba(7, 50, 49, .1);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-size: 21px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 9px;
+      font-size: 18px;
+    }
+
+    .service-card p {
+      margin-bottom: 22px;
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .book-button {
+      display: inline-block;
+      margin-top: auto;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--teal);
+      color: white;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+
+    .book-button:hover {
+      transform: translateY(-2px);
+      background: var(--teal-dark);
+    }
+
+    footer {
+      padding: 50px 0 24px;
+      background: #061b1a;
+      color: white;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer-brand {
+      max-width: 440px;
+      color: #a9c0bf;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .footer-brand img {
+      display: block;
+      width: 115px;
+      height: 78px;
+      margin-bottom: 15px;
+      border-radius: 3px;
+      background: white;
+      object-fit: contain;
+    }
+
+    .footer-contact {
+      color: #a9c0bf;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .footer-contact strong {
+      color: white;
+    }
+
+    .copyright {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      color: #76908e;
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 32px, 1280px);
+      }
+
+      .nav {
+        min-height: 72px;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        left: 16px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(3, 61, 60, .98);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px;
+      }
+
+      .quote-link {
+        text-align: center;
+      }
+
+      .page-intro {
+        padding: 48px 0;
+      }
+
+      .intro-copy {
+        font-size: 14px;
+      }
+
+      main {
+        padding: 58px 0 68px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        margin-top: 28px;
+      }
+
+      .service-card {
+        min-height: 0;
+      }
+
+      .footer-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="Gon’gha home">
+        <img src="gongha-logo.png" alt="Gon’gha">
+      </a>
+
+      <button class="menu" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="index.html#why">Why Us</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="quote-link" href="index.html#quote">Get a Quote</a>
+      </nav>
+    </div>
+
+    <div class="page-intro">
+      <div class="container">
+        <div class="eyebrow">Gon’gha Services</div>
+        <h1>Professional support for <span>your next step.</span></h1>
+        <p class="intro-copy">
+          Explore our services for businesses, organisations and individuals.
+          Choose a service to request a booking, and we’ll follow up with you
+          to discuss the details.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="eyebrow">How we can help</div>
+      <h2 class="section-heading">Our <span>Services</span></h2>
+      <p class="section-copy">
+        Select “Book this service” to continue to the booking page for that service.
+      </p>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">✎</div>
+          <h3>Proposal Writing</h3>
+          <p>Clear, professionally prepared proposals that communicate your project idea, objectives, approach and budget.</p>
+          <a class="book-button" href="booking.html?service=Proposal%20Writing">Book this service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">↗</div>
+          <h3>Outsourcing Opportunities</h3>
+          <p>Support to identify suitable outsourcing opportunities and connect with services that fit your requirements.</p>
+          <a class="book-button" href="booking.html?service=Outsourcing%20Opportunities">Book this service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">⌘</div>
+          <h3>IT &amp; Networking</h3>
+          <p>IT and network setup and support to help keep your technology connected and working for you.</p>
+          <a class="book-button" href="booking.html?service=IT%20%26%20Networking">Book this service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">◉</div>
+          <h3>CCTV &amp; Dish Installation</h3>
+          <p>Installation of CCTV security systems and satellite dishes for homes, businesses and organisations.</p>
+          <a class="book-button" href="booking.html?service=CCTV%20%26%20Dish%20Installation">Book this service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">✓</div>
+          <h3>Accounting &amp; Auditing</h3>
+          <p>Accounting and auditing support to help maintain accurate records and strengthen financial accountability.</p>
+          <a class="book-button" href="booking.html?service=Accounting%20%26%20Auditing">Book this service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">⚡</div>
+          <h3>Electrical &amp; Construction</h3>
+          <p>Electrical and construction services delivered with attention to quality, safety and the needs of each project.</p>
+          <a class="book-button" href="booking.html?service=Electrical%20%26%20Construction">Book this service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">◇</div>
+          <h3>General Supply</h3>
+          <p>Sourcing and supply of goods based on client requirements and project needs.</p>
+          <a class="book-button" href="booking.html?service=General%20Supply">Book this service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">◎</div>
+          <h3>General Consultancy</h3>
+          <p>Practical guidance to help you assess needs, plan next steps and move your work forward.</p>
+          <a class="book-button" href="booking.html?service=General%20Consultancy">Book this service →</a>
+        </article>
+
+        <article class="service-card">
+  <div class="service-icon" aria-hidden="true">✦</div>
+  <h3>Fumigation</h3>
+  <p>
+    Fumigation services for homes, workplaces and other premises.
+    Contact us to discuss your site and requirements.
+  </p>
+  <a class="book-button" href="booking.html?service=Fumigation">
+    Book this service →
+  </a>
+</article>
+
+<article class="service-card">
+  <div class="service-icon" aria-hidden="true">▦</div>
+  <h3>Cement Blocks Production</h3>
+  <p>
+    Cement block production for construction needs. Share the block type,
+    quantities and delivery location in your request.
+  </p>
+  <a class="book-button" href="booking.html?service=Cement%20Blocks%20Production">
+    Book this service →
+  </a>
+</article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <a href="index.html"><img src="gongha-logo.png" alt="Gon’gha"></a>
+          Gon’gha provides practical business, technical and professional support.
+          Our specialist group companies include Luwinga Electrical Services and
+          Movtech Brands.
+        </div>
+
+        <div class="footer-contact">
+          <strong>Contact Gon’gha</strong><br>
+          P.O. Box 20030, Mzuzu, Malawi<br>
+          0995 663 261 · 0990 479 004<br>
+          <a href="mailto:gonghaconsultancy@outlook.com">gonghaconsultancy@outlook.com</a>
+        </div>
+      </div>
+
+      <div class="copyright">© 2026 Gon’gha. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send Gon’gha a service booking request. Share your contact details, location and project requirements.">
+  <title>Book a Service | Gon’gha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #299d99;
+      --teal-dark: #087572;
+      --teal-deep: #045b58;
+      --teal-light: #e7f7f6;
+      --black: #071717;
+      --gray: #657473;
+      --light: #f6faf9;
+      --white: #fff;
+      --border: #e5eeee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--black);
+      background: var(--light);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, 1120px);
+      margin: auto;
+    }
+
+    .topbar {
+      color: #fff;
+      background: linear-gradient(115deg, var(--teal-deep), var(--teal-dark));
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo img {
+      width: 74px;
+      height: 68px;
+      display: block;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: #9cf0eb;
+    }
+
+    .menu {
+      display: none;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .page-heading {
+      padding: 44px 0 48px;
+      color: white;
+      background: linear-gradient(115deg, var(--teal-deep), var(--teal-dark));
+    }
+
+    .eyebrow {
+      margin-bottom: 11px;
+      color: #9cf0eb;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -1.6px;
+    }
+
+    .page-heading p {
+      max-width: 680px;
+      margin-top: 13px;
+      color: #e0f1f0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    main {
+      padding: 52px 0 80px;
+    }
+
+    .form-card {
+      max-width: 900px;
+      margin: auto;
+      padding: clamp(22px, 4vw, 42px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 18px 50px rgba(7, 50, 49, .08);
+    }
+
+    .form-intro {
+      margin-bottom: 28px;
+    }
+
+    .form-intro h2 {
+      font-size: 25px;
+      letter-spacing: -.5px;
+    }
+
+    .form-intro p {
+      margin-top: 8px;
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #354746;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field label span {
+      color: #a04b43;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d9e5e4;
+      border-radius: 6px;
+      outline: none;
+      background: #fff;
+      color: var(--black);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(41, 157, 153, .12);
+    }
+
+    .field textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .hint {
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .submit-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+
+    .submit-button {
+      padding: 13px 21px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-2px);
+      background: var(--teal-dark);
+    }
+
+    .submit-note {
+      max-width: 480px;
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .success-note {
+      display: none;
+      grid-column: 1 / -1;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 7px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 26px 0;
+      background: #061b1a;
+      color: #a9c0bf;
+      font-size: 11px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-row a {
+      color: #fff;
+    }
+
+    .footer-row a:hover {
+      color: #8aeae5;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 32px, 1120px);
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .logo img {
+        width: 62px;
+        height: 60px;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 60px;
+        left: 16px;
+        right: 16px;
+        z-index: 5;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        padding: 14px;
+        border-radius: 12px;
+        background: #033d3cfa;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px;
+      }
+
+      .page-heading {
+        padding: 38px 0;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .field.full,
+      .submit-row,
+      .success-note {
+        grid-column: auto;
+      }
+
+      .submit-row {
+        align-items: stretch;
+      }
+
+      .submit-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="Gon’gha home">
+        <img src="gongha-logo.png" alt="Gon’gha">
+      </a>
+
+      <button
+        class="menu"
+        id="menuButton"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >☰</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="page-heading">
+      <div class="container">
+        <div class="eyebrow">Service request</div>
+        <h1>Tell us what you need.</h1>
+        <p>Complete this form to request a service. Gon’gha will use your details to understand your requirements and follow up with you.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="form-card" aria-labelledby="formTitle">
+        <div class="form-intro">
+          <h2 id="formTitle">Booking details</h2>
+          <p>Fields marked <span style="color:#a04b43">*</span> are required. Add as much detail as you can so we can respond helpfully.</p>
+        </div>
+
+        <form id="bookingForm" class="form-grid">
+          <div class="field">
+            <label for="fullName">Full name <span>*</span></label>
+            <input id="fullName" name="Full name" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="organisation">Company or organisation</label>
+            <input id="organisation" name="Company or organisation" autocomplete="organization">
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span>*</span></label>
+            <input id="email" name="Email address" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number <span>*</span></label>
+            <input id="phone" name="Phone number" type="tel" autocomplete="tel" required>
+          </div>
+
+          <div class="field full">
+            <label for="service">Service(s) requested <span>*</span></label>
+            <select id="service" name="Service(s) requested" required>
+              <option value="">Choose a service</option>
+              <option>Proposal Writing</option>
+              <option>Outsourcing Opportunities</option>
+              <option>IT &amp; Networking</option>
+              <option>CCTV &amp; Dish Installation</option>
+              <option>Accounting &amp; Auditing</option>
+              <option>Electrical &amp; Construction</option>
+              <option>General Supply</option>
+              <option>General Consultancy</option>
+              <option>Fumigation</option>
+              <option>Cement Blocks Production</option>
+              <option value="Multiple services">Multiple services</option>
+            </select>
+            <span class="hint">If you need more than one service, choose “Multiple services” and list them below.</span>
+          </div>
+
+          <div class="field">
+            <label for="location">Service location / town <span>*</span></label>
+            <input id="location" name="Service location / town" autocomplete="address-level2" placeholder="For example, Mzuzu" required>
+          </div>
+
+          <div class="field">
+            <label for="address">Physical address or directions</label>
+            <input id="address" name="Physical address or directions" autocomplete="street-address" placeholder="Area, street, landmark or site address">
+          </div>
+
+          <div class="field full">
+            <label for="website">Website (if available)</label>
+            <input id="website" name="Website" type="url" placeholder="https://example.com">
+            <span class="hint">Optional. Include your company or project website if relevant.</span>
+          </div>
+
+          <div class="field full">
+            <label for="description">Describe your request</label>
+            <textarea id="description" name="Request description" placeholder="Describe the work you need, relevant dates, quantities, or any other details that will help us understand the request."></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button class="submit-button" type="submit">Submit service request →</button>
+            <p class="submit-note">Submitting opens your email app with this request addressed to Gon’gha and copied to the listed contacts. The request is sent when you send that email.</p>
+          </div>
+
+          <div class="success-note" id="successNote" role="status">
+            Your email app should open with your request details. Review the message and press Send to submit it.
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 Gon’gha. All rights reserved.</span>
+      <span>
+        <a href="mailto:gonghaconsultancy@outlook.com">gonghaconsultancy@outlook.com</a>
+        · 0995 663 261
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    const bookingForm = document.getElementById('bookingForm');
+    const serviceField = document.getElementById('service');
+    const successNote = document.getElementById('successNote');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const requestedService =
+      new URLSearchParams(window.location.search).get('service');
+
+    if (requestedService) {
+      const matchingOption = [...serviceField.options].find(
+        option => option.text.trim() === requestedService.trim()
+      );
+
+      if (matchingOption) {
+        serviceField.value = matchingOption.value;
+      }
+    }
+
+    bookingForm.addEventListener('submit', event => {
+      event.preventDefault();
+
+      if (!bookingForm.reportValidity()) {
+        return;
+      }
+
+      const formData = new FormData(bookingForm);
+      const lines = [...formData.entries()].map(
+        ([label, value]) => `${label}: ${value || 'Not provided'}`
+      );
+
+      const subject =
+        `Service booking request: ${formData.get('Service(s) requested')}`;
+
+      const body = [
+        'Gon’gha service booking request',
+        '',
+        ...lines
+      ].join('\n');
+
+      const mailto =
+        `mailto:gonghaconsultancy@outlook.com` +
+        `?cc=movtechbrands@outlook.com,charlessingini@gmail.com` +
+        `&subject=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(body)}`;
+
+      successNote.style.display = 'block';
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
