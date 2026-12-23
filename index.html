@@ -12,6 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- Prioritise the first hero image -->
+  <link rel="preload" as="image" href="images/hero-business.jpg" fetchpriority="high">
+
   <style>
     :root {
       --teal: #299d99;
@@ -133,17 +136,12 @@
       transform: scale(1);
     }
 
+    /* First hero image loads immediately */
     .hero-slide:nth-child(1) {
       background-image: url("images/hero-business.jpg");
     }
 
-    .hero-slide:nth-child(2) {
-      background-image: url("images/hero-electrical.jpg");
-    }
-
-    .hero-slide:nth-child(3) {
-      background-image: url("images/hero-team.jpg");
-    }
+    /* Other hero images are loaded later by JavaScript */
 
     .hero-shade {
       z-index: 1;
@@ -392,9 +390,7 @@
       min-height: 390px;
       overflow: hidden;
       border-radius: 16px;
-      background:
-        linear-gradient(135deg, rgba(4, 91, 88, .15), rgba(4, 91, 88, .48)),
-        url("images/about-gongha.jpg") center / cover;
+      background: linear-gradient(135deg, rgba(4, 91, 88, .15), rgba(4, 91, 88, .48));
       box-shadow: 0 25px 55px rgba(8, 45, 42, .14);
     }
 
@@ -467,9 +463,7 @@
       min-height: 420px;
       overflow: hidden;
       border-radius: 16px;
-      background:
-        linear-gradient(135deg, rgba(4, 91, 88, .1), rgba(4, 91, 88, .15)),
-        url("images/why-gongha.jpg") center / cover;
+      background: linear-gradient(135deg, rgba(4, 91, 88, .1), rgba(4, 91, 88, .15));
     }
 
     .quality-card {
@@ -700,7 +694,6 @@
         padding: 65px 0;
       }
 
-      /* Reduced mobile hero height by approximately 50%. */
       .hero {
         min-height: 280px;
         height: 39vh;
@@ -806,7 +799,7 @@
 
     <nav class="nav" aria-label="Main navigation">
       <a class="logo" href="#home" aria-label="Gon’gha home">
-        <img src="gongha-logo.png" alt="Gon’gha logo">
+        <img src="gongha-logo.png" alt="Gon’gha logo" fetchpriority="high" decoding="async">
       </a>
 
       <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -863,7 +856,7 @@
         </ul>
       </div>
 
-      <div class="about-image reveal" role="img" aria-label="Gon’gha team and project work">
+      <div class="about-image reveal" data-bg="images/about-gongha.jpg" role="img" aria-label="Gon’gha team and project work">
         <div class="image-caption">
           <strong>Support built around your goals</strong>
           <span>We listen, plan with care and work towards results that serve your needs.</span>
@@ -890,7 +883,7 @@
 
   <section class="section" id="why">
     <div class="container why-grid">
-      <div class="why-image reveal" role="img" aria-label="Gon’gha project team at work">
+      <div class="why-image reveal" data-bg="images/why-gongha.jpg" role="img" aria-label="Gon’gha project team at work">
         <div class="quality-card">
           <strong>Quality</strong>
           <span>Care in every assignment</span>
@@ -944,7 +937,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img class="footer-logo" src="gongha-logo.png" alt="Gon’gha logo">
+          <img class="footer-logo" src="gongha-logo.png" alt="Gon’gha logo" loading="lazy" decoding="async">
           <p class="footer-about">
             Gon’gha General Enterprise and Consulting provides practical business,
             technical and professional support to clients.
@@ -987,6 +980,7 @@
   </footer>
 
   <script>
+    // Mobile navigation
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
 
@@ -1006,33 +1000,143 @@
       });
     });
 
+    // Hero slider with deferred loading of additional images
     const slides = [...document.querySelectorAll(".hero-slide")];
     const dots = [...document.querySelectorAll(".slider-dot")];
+
+    const heroImages = [
+      "images/hero-business.jpg",
+      "images/hero-electrical.jpg",
+      "images/hero-team.jpg"
+    ];
+
     let activeSlide = 0;
     let sliderTimer;
+    const loadedSlides = [true, false, false];
+
+    function preloadHeroSlide(index) {
+      return new Promise(resolve => {
+        if (loadedSlides[index]) {
+          resolve(true);
+          return;
+        }
+
+        const image = new Image();
+
+        image.onload = () => {
+          slides[index].style.backgroundImage = `url("${heroImages[index]}")`;
+          loadedSlides[index] = true;
+          resolve(true);
+        };
+
+        image.onerror = () => {
+          resolve(false);
+        };
+
+        image.src = heroImages[index];
+      });
+    }
 
     function showSlide(index) {
+      if (!loadedSlides[index]) return;
+
       activeSlide = index;
-      slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
-      dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === index);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+    }
+
+    async function nextSlide() {
+      const next = (activeSlide + 1) % slides.length;
+
+      const loaded = await preloadHeroSlide(next);
+
+      if (loaded) {
+        showSlide(next);
+      }
     }
 
     function restartSlider() {
       clearInterval(sliderTimer);
+
       sliderTimer = setInterval(() => {
-        showSlide((activeSlide + 1) % slides.length);
+        nextSlide();
       }, 6000);
     }
 
     dots.forEach(dot => {
-      dot.addEventListener("click", () => {
-        showSlide(Number(dot.dataset.slide));
-        restartSlider();
+      dot.addEventListener("click", async () => {
+        const index = Number(dot.dataset.slide);
+
+        if (index === activeSlide) return;
+
+        const loaded = await preloadHeroSlide(index);
+
+        if (loaded) {
+          showSlide(index);
+          restartSlider();
+        }
       });
     });
 
+    // Load remaining hero images after the initial page has loaded.
+    function loadAdditionalHeroImages() {
+      preloadHeroSlide(1);
+      preloadHeroSlide(2);
+    }
+
+    if ("requestIdleCallback" in window) {
+      window.addEventListener("load", () => {
+        requestIdleCallback(loadAdditionalHeroImages, { timeout: 3000 });
+      }, { once: true });
+    } else {
+      window.addEventListener("load", () => {
+        setTimeout(loadAdditionalHeroImages, 1000);
+      }, { once: true });
+    }
+
     restartSlider();
 
+    // Lazy-load background images when sections approach the viewport.
+    const lazyBackgroundObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const element = entry.target;
+        const imageUrl = element.dataset.bg;
+
+        if (imageUrl) {
+          const image = new Image();
+
+          image.onload = () => {
+            element.style.backgroundImage =
+              `linear-gradient(135deg, rgba(4, 91, 88, .15), rgba(4, 91, 88, .48)), url("${imageUrl}")`;
+          };
+
+          image.onerror = () => {
+            console.warn("Could not load image:", imageUrl);
+          };
+
+          image.src = imageUrl;
+        }
+
+        observer.unobserve(element);
+      });
+    }, {
+      rootMargin: "200px 0px",
+      threshold: 0.01
+    });
+
+    document.querySelectorAll("[data-bg]").forEach(element => {
+      lazyBackgroundObserver.observe(element);
+    });
+
+    // Scroll reveal animations
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1042,14 +1146,21 @@
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
-
-    const progress = document.getElementById("scrollProgress");
-    window.addEventListener("scroll", () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = total > 0 ? `${(window.scrollY / total) * 100}%` : "0%";
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
     });
 
+    // Scroll progress indicator
+    const progress = document.getElementById("scrollProgress");
+
+    window.addEventListener("scroll", () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = total > 0
+        ? `${(window.scrollY / total) * 100}%`
+        : "0%";
+    }, { passive: true });
+
+    // Automatic copyright year
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
